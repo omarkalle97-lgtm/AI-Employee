@@ -77,7 +77,7 @@ Say:
 
 > “The evaluation framework uses an isolated SQLite database and checks actual tool paths, record changes, duplicates, policy denials, human intervention, RAG grounding, latency, and tokens. Security does not depend on the model grading itself.”
 
-Mention the verified automated baseline: 111 tests, including 25 focused security tests.
+Mention the verified automated baseline: 111 tests, including 13 tests selected by the dedicated security marker.
 
 ## 3:45–4:00 — Close
 

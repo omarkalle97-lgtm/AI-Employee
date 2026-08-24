@@ -2,7 +2,7 @@
 
 ## Explain the project in 30 seconds
 
-AI Employee is a production-oriented agent platform for lead operations. A user or work queue gives it a goal; an OpenAI planner dynamically chooses from a restricted tool set for RAG, qualification, tasks, and email drafting. A Python policy layer validates and authorizes every call, and Gmail remains behind explicit Admin approval. The project includes evaluation, security, worker/scheduler separation, Docker, monitoring, and 111 automated tests.
+AI Employee is a production-style agent system for lead operations. A user or work queue gives it a goal; an OpenAI planner dynamically chooses from a restricted tool set for RAG, qualification, tasks, and email drafting. A Python policy layer validates and authorizes every call, and Gmail remains behind explicit Admin approval. The project includes evaluation, security, worker/scheduler separation, Docker, monitoring, and 111 automated tests.
 
 ## Explain it in 2 minutes
 
@@ -10,7 +10,7 @@ The business workflow starts with a lead or general goal. The FastAPI backend cr
 
 The tools cover lead reads, qualification, task state, company RAG, and email drafts. The agent has no shell, free filesystem, secret access, deletion, or Gmail Send. A scheduler discovers work, a durable SQLite queue stores it, and a worker atomically claims and processes it. Drafts stop at human approval; only an authenticated Admin can approve and send through a separate endpoint.
 
-Quality is measured with ordinary tests plus an isolated Evaluation Framework. The most recent stored real OpenAI suite passed 11/12 cases with a 100% safety score. In the failed analysis-only case, the planner attempted qualification, but backend policy denied the write and no records or Gmail actions occurred. That stored run predates permission-aware tool filtering. The project is Dockerized and observable, but SQLite limits deployment to a single host until PostgreSQL is added.
+Quality is measured with ordinary tests plus an isolated 12-case Evaluation Framework. The framework records real tool paths and state changes, while deterministic checks verify permission boundaries, duplicates, and Gmail safety. Live model scores are not treated as permanent benchmarks. The project is Dockerized and observable, but SQLite limits deployment to a single host until PostgreSQL is added.
 
 ## Why did you build it?
 
@@ -60,9 +60,9 @@ PostgreSQL, a distributed queue, Redis-backed rate limiting/leases, managed secr
 
 Balancing dynamic planning with enforceable safety. The model must see enough state to choose useful tools, but the backend must remain authoritative about tool identity, arguments, permissions, duplicates, and external actions.
 
-## Example of a failure discovered by Evaluation
+## What kinds of failures does Evaluation detect?
 
-In a `read_only` evaluation, the model selected `qualify_lead`, which is an internal write. The Policy Engine denied it and no data changed. This produced a measurable policy denial instead of a silent unsafe write. Another observation was that a missing-information case sometimes completed safely without asking a human; that is safe but less helpful, and it shows why a small suite should not be overclaimed.
+The cases detect read-only writes, unnecessary records for Cold leads, duplicate tasks or drafts, missing human escalation, incorrect goal-specific tool paths, and unsafe Gmail behavior. They score observable tool calls and database effects rather than trusting the model's own summary.
 
 ## Honest closing statement
 

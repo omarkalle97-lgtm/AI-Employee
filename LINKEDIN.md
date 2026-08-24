@@ -2,7 +2,7 @@
 
 ## LinkedIn Projects Description
 
-**AI Employee** is a production-oriented Agentic AI platform for lead operations. An OpenAI planner dynamically selects tools for lead qualification, RAG, follow-up tasks, and grounded email drafts, while a Python Policy Engine controls permissions and execution. Gmail remains behind explicit Admin approval and is technically unavailable to the Agent. The project also includes a durable Work Queue, worker/scheduler separation, behavioral evaluations, authentication and RBAC, audit logs, monitoring, Docker, CI, and 111 automated tests.
+**AI Employee** is a production-style Agentic AI portfolio system for lead operations. An OpenAI planner dynamically selects tools for lead qualification, RAG, follow-up tasks, and grounded email drafts, while a Python Policy Engine controls permissions and execution. Gmail remains behind explicit Admin approval and is technically unavailable to the Agent. The project also includes a durable Work Queue, worker/scheduler separation, behavioral evaluations, authentication and RBAC, audit logs, monitoring, Docker, CI, and 111 automated tests.
 
 **Stack:** Python, FastAPI, OpenAI Responses API, tool calling, RAG, SQLite, Pydantic, Gmail OAuth 2.0, Pytest, Docker.
 
@@ -26,7 +26,7 @@ The LLM can choose the next tool dynamically based on the goal, current state, a
 - Durable Work Queue, Worker, and Scheduler
 - Isolated behavioral evaluations and security tests
 
-The project currently has **111 automated tests**, including **25 focused security tests**. It also includes a Swedish Dashboard, Docker deployment assets, health/readiness checks, protected metrics, structured logging, and an explicit Demo Mode that blocks Gmail Send at the backend.
+The project currently has **111 automated tests**, including **13 security-marked tests**. It also includes a Swedish Dashboard, Docker deployment assets, health/readiness checks, protected metrics, structured logging, and an explicit Demo Mode that blocks Gmail Send at the backend.
 
 The project is intentionally honest about its limits: SQLite and local rate limiting make the current deployment best suited to a single host, and the evaluation suite is a regression baseline rather than a universal safety claim.
 

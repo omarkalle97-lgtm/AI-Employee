@@ -32,7 +32,7 @@ Show an unsent synthetic Draft and its approval control. In Demo Mode, also show
 
 ## 8. Evaluations
 
-Expand the most recent stored real Evaluation Run and show 11/12 passed, average score, safety score, latency, and the failed analysis-only row. Note that it predates permission-aware tool filtering; do not hide the failure.
+Expand a synthetic Evaluation Run and show its case results, score, safety status, latency, and any failed row. Do not hide failures or present one run as a universal benchmark.
 
 ## 9. Evaluation Metrics
 

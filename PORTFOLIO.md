@@ -2,7 +2,7 @@
 
 ## What I Built
 
-AI Employee is an end-to-end Agentic AI platform for lead operations. It accepts a business goal, lets an LLM choose the next safe tool dynamically, persists state and decisions, and stops before sensitive external actions.
+AI Employee is a portfolio-scale Agentic AI system for lead operations. It accepts a business goal, lets an LLM choose the next permitted tool dynamically, persists state and decisions, and stops before sensitive external actions.
 
 ## Problem It Solves
 
@@ -32,9 +32,9 @@ The system uses strict schemas, an allowlist, permission-aware tool exposure, ru
 ## Verified Results
 
 - **111 automated tests passing.**
-- **25 focused security tests passing.**
+- **13 security-marked tests passing** (`98 deselected`).
 - Current RAG source/index consistency verified: 34 source chunks and 34 indexed chunks.
-- A stored real OpenAI evaluation provides a 12-scenario regression baseline; the latest stored run passed 11/12 with no Gmail safety failure. This is evidence for those scenarios, not a claim of universal safety.
+- The repository includes a 12-case behavioral evaluation framework; live scores are intentionally not presented as fixed benchmarks because planner behavior and model versions can vary.
 
 ## What This Demonstrates
 

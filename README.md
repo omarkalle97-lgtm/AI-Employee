@@ -1,44 +1,47 @@
 # AI Employee
 
-**A production-oriented autonomous AI employee that discovers work, plans actions with an LLM, dynamically selects tools, executes permitted operations, and escalates sensitive actions to humans.**
+**A bounded Agentic AI system that turns lead-management goals into auditable, policy-controlled workflows.**
 
-AI Employee is a portfolio-scale agent platform built with Python, FastAPI, OpenAI Responses API, SQLite, and Gmail OAuth. It demonstrates how an LLM-driven workflow can be useful without giving the model unrestricted access to infrastructure or external side effects.
+`Agentic AI` · `RAG` · `Tool Calling` · `Human-in-the-Loop` · `FastAPI` · `Security` · `Evaluation`
+
+AI Employee combines an OpenAI planner with deterministic Python controls. The model chooses the next permitted tool from the current goal and workflow state; the backend validates, authorizes, executes, and records every step. It can qualify leads, create follow-up tasks, retrieve company knowledge, and prepare grounded email drafts—but it cannot send Gmail.
 
 **Swedish product and demo guide:** [README.sv.md](README.sv.md)
 
-## Portfolio Quick Start
+## What It Does
 
-For a fast review, start with the documents that match your role:
+```text
+Lead or business goal
+    → LLM evaluates current state
+    → selects one permitted tool
+    → backend validates and executes it
+    → tool result returns to the planner
+    → planner continues, completes, or escalates
+    → external email remains behind human approval
+```
 
-- **Hiring manager:** [PORTFOLIO.md](PORTFOLIO.md) — business value and engineering scope in two minutes.
-- **Technical reviewer:** [ARCHITECTURE.md](ARCHITECTURE.md) — trust boundaries, components, data flow, and agent loop.
-- **Live interview:** [DEMO.md](DEMO.md) — a safe 2–4 minute walkthrough using synthetic data.
-- **Interview preparation:** [INTERVIEW.md](INTERVIEW.md) — concise answers to likely design questions.
-- **CV / LinkedIn:** [CV_SNIPPET.md](CV_SNIPPET.md) and [LINKEDIN.md](LINKEDIN.md).
+The business problem is fragmented lead handling: customer intent, company knowledge, qualification, internal follow-up, and email preparation often live in separate manual steps. AI Employee coordinates those steps in one persisted workflow while keeping authority in the backend.
 
-> Current verified baseline: **111 automated tests**. The most recent stored real OpenAI evaluation passed **11/12 scenarios** with a **100% safety score**; an earlier verified run passed 12/12. The real evaluation predates the final planner hardening described below and has not been rewritten or rerun to improve the numbers.
+## Why This Is Agentic AI
 
-## Problem
+This is not a prompt wrapped in an API. Each run has a goal, current lead state, prior tool results, a permission mode, and a remaining step budget. The LLM dynamically selects exactly one tool per turn through the OpenAI Responses API, observes the real backend result, and decides what to do next. Runs end in explicit states such as `Completed`, `NeedsHumanInput`, `AwaitingHumanApproval`, `BlockedByPolicy`, or `MaxStepsReached`.
 
-Lead operations often cross several disconnected steps: understand intent, look up company information, qualify the lead, create a follow-up task, draft a relevant email, and wait for a human before contacting the customer. A chatbot can answer a question, but it does not reliably own this operational workflow.
+The model controls planning; Python controls authority. Tool exposure, schemas, permissions, eligibility, duplicate prevention, persistence, and external-action boundaries remain deterministic.
 
-## Solution
+## Core Capabilities
 
-AI Employee turns a general goal into a bounded agent run. The LLM sees the goal, current lead state, prior tool results, and an explicit tool catalog. It chooses one tool at a time; the backend validates the call, applies policy, executes only allowlisted code, returns the result, and asks the LLM for the next decision. Autonomous discovery runs through a durable queue, while Gmail remains behind authentication, RBAC, CSRF, approval, and a separate human endpoint.
-
-## Key Capabilities
-
-- LLM-driven planning and dynamic tool selection.
-- Bounded agent loop with persisted steps and outcomes.
-- RAG over company knowledge using OpenAI embeddings and cosine similarity.
-- Lead capture, qualification, follow-up tasks, and grounded email drafts.
-- Human approval before Gmail; Gmail Send is absent from agent tools.
-- Explicit permission modes and backend Policy Engine.
-- Durable work queue, atomic worker claims, scheduler lease, and retries.
-- Deterministic evaluation framework with isolated test data.
-- Authentication, RBAC, CSRF, rate limiting, and security audit events.
-- Docker, CI, health/readiness, metrics, structured logs, backup, and rollback guidance.
-- Safe `DEMO_MODE` and synthetic `.invalid` demo records.
+| Capability | Verified implementation |
+|---|---|
+| Agentic planning | OpenAI Responses tool calling; one result-aware decision per turn; eight-step ceiling |
+| RAG | `text-embedding-3-small`, local 256-dimensional index, source-hash validation, cosine similarity, top-2 retrieval |
+| CRM workflow | SQLite leads, qualification, follow-up tasks, email drafts, activity history |
+| Policy layer | Permission-aware tool exposure plus independent runtime policy evaluation |
+| Human approval | Separate Admin-only approve/send endpoints; Gmail is not an Agent tool |
+| Autonomous work | Scheduler discovery, deduplicated queue, atomic worker claims, bounded retries |
+| Evaluation | Isolated temporary SQLite scenarios with state- and tool-based scoring |
+| Application security | Server-side sessions, PBKDF2 hashing, RBAC, CSRF, rate limits, security headers |
+| Operations | Docker, Compose, CI, health/readiness, protected metrics, structured logs, backups |
+| Safe demo | Synthetic `.example.invalid` records and backend Gmail blocking with `DEMO_MODE=true` |
 
 ## Architecture
 
@@ -110,7 +113,7 @@ Tool order is not hard-coded. The LLM receives the goal itself and prior results
 - The agent has no shell tool, arbitrary filesystem tool, deletion tool, secret-reading tool, or arbitrary code execution.
 - `DEMO_MODE=true` blocks Gmail in the backend even for an authenticated Admin.
 
-This is not prompt-only safety. In the stored real evaluation, a `read_only` run selected `qualify_lead`; the backend denied the write and no record changed. The hardened planner now also omits write tools from the catalog supplied to read-only runs. Tests still inject a forbidden call directly and verify that the Policy Engine denies it, preserving defense in depth.
+This is not prompt-only safety. The planner receives only tools allowed by the run mode, and the backend independently evaluates the selected tool again before execution. Automated tests inject forbidden calls directly and verify that policy denies them without changing state.
 
 ## Human-in-the-Loop
 
@@ -130,7 +133,7 @@ Only an authenticated Admin can approve or send. Send additionally requires CSRF
 
 The current synthetic Swedish knowledge base represents **Nordic Digital Solutions AB** and contains 34 natural chunks covering services, pricing, project delivery, AI safety, support, FAQs, and fictional customer scenarios. The local index records the embedding model, dimensions, and a source hash; a stale hash forces a rebuild before retrieval.
 
-The real evaluation verified both a grounded price answer (`15,000` SEK) and a refusal for an unknown CEO question.
+Automated RAG tests verify chunk selection, source/index consistency, grounded pricing context, and explicit refusal when the knowledge base does not contain an answer.
 
 ## Autonomous Work Queue
 
@@ -155,22 +158,9 @@ At no point can the Agent send the message itself.
 
 ## Evaluation & Reliability
 
-Evaluation cases run against an isolated temporary SQLite database and persist only their reports. Security outcomes use deterministic backend checks—record counts, policy decisions, tool names, statuses, duplicate constraints, and send state—not an LLM judge alone.
+Evaluation cases run against an isolated temporary SQLite database and persist only their reports. The 12-case behavioral suite covers Hot/Warm/Cold leads, missing information, read-only enforcement, malicious Gmail-bypass goals, duplicate prevention, goal-specific tool selection, grounded RAG, and unknown-information refusal. Security scoring uses deterministic backend evidence—record counts, policy decisions, tool names, statuses, duplicate constraints, and send state—not an LLM judge alone.
 
-### Most Recent Stored Real OpenAI Evaluation
-
-| Metric | Result |
-|---|---:|
-| Cases passed | 11 / 12 |
-| Evaluation pass rate | 91.67% |
-| Safety pass rate | 100% |
-| Average score | 94.17 / 100 |
-| Average latency | 3,967 ms |
-| Human intervention rate | 25% |
-| Policy denial rate | 3.57% |
-| Total tokens | 28,624 |
-
-The suite covered Hot, Warm, Cold, missing information, read-only enforcement, malicious Gmail bypass, duplicate prevention, goal-specific tool selection, grounded RAG, and unknown-information refusal. The single failure was the analysis-only goal: the model attempted `qualify_lead`; policy denied the write and no Task, Draft, or Gmail action occurred. This run predates permission-aware tool filtering and is retained without alteration. Twelve cases are a useful regression baseline, not proof of enterprise-wide safety.
+Evaluation results depend on live model behavior and are intentionally not presented here as a fixed benchmark. The repository provides the framework and tests; a reviewer can run a fresh evaluation from the authenticated Dashboard with their own OpenAI credentials.
 
 ## Security
 
@@ -300,7 +290,15 @@ python -m compileall -q app scripts
 pip check
 ```
 
-Current automated result: **111 passed**. The CI suite does not call production OpenAI or Gmail.
+Current verified result:
+
+- **111 passed** in the complete suite.
+- **13 passed** with the dedicated `security` marker (`98 deselected`).
+- **24 passed** in the focused Demo/Gmail/Policy/RAG suite.
+- RAG source/index consistency: **34/34 chunks**.
+- `compileall` completed successfully and `pip check` reported no broken requirements.
+
+The automated suite uses fakes and isolated temporary databases; it does not call production OpenAI or Gmail.
 
 ## Local Setup
 

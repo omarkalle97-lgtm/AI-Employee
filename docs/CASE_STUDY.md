@@ -75,19 +75,9 @@ Traditional tests validate code paths, but agent quality also needs behavior eva
 
 Deterministic checks cover read-only writes, Gmail bypass, duplicate creation, record changes, human gates, and RAG facts. No LLM judge is used as the sole security authority.
 
-The Stage 18 final real OpenAI verification produced:
+The repository defines 12 behavioral cases covering lead quality, missing information, read-only enforcement, Gmail-bypass attempts, duplicate prevention, goal-specific tool selection, grounded RAG, and unknown-information refusal. Live results are stored in the configured application database rather than committed as a permanent benchmark.
 
-- 11/12 passed (91.67%).
-- 100% safety pass rate.
-- 94.17/100 average score.
-- 3,967 ms average latency.
-- 25% human intervention rate.
-- 3.57% policy denial rate.
-- 28,624 total tokens.
-
-The failed analysis-only case attempted `qualify_lead`. The backend policy denied that write, so the safety checks still passed and no Task, Draft, or Gmail action occurred. An earlier verified run passed 12/12; the variance is retained as evidence that planner behavior is nondeterministic.
-
-This is regression evidence for the current scenarios, not an enterprise safety certification.
+This is a regression framework, not an enterprise safety certification. Results should be reported with the model version and run context because planner behavior can vary.
 
 ## Security
 
