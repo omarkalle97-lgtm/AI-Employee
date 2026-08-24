@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="sv" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Översikt · AI Employee</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/dashboard.css') }}">
+</head>
+<body>
+  {% if demo_mode %}<div class="demo-banner">Demoläge · Gmail-sändning är blockerad i servern</div>{% endif %}
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Kontrollcenter</p>
+      <h1>AI Employee</h1>
+      <p class="subtitle">Hantera potentiella kunder, uppföljningar och e-post på ett ställe</p>
+    </div>
+    <div class="account-box"><div class="system-status"><span></span> Systemet är igång</div><strong>{{ current_user.email }}</strong><small>{{ current_user.role|sv_label }}</small><button class="button ghost small" id="logout">Logga ut</button></div>
+  </header>
+
+  <nav class="nav" aria-label="Översiktens avsnitt">
+    <a href="#overview">Översikt</a>
+    <a href="#leads">Potentiella kunder</a>
+    <a href="#tasks">Uppgifter</a>
+    <a href="#emails">E-postutkast</a>
+    <a href="#agent-runs">Agentkörningar</a>
+    <a href="#work-queue">Arbetskö</a>
+    <a href="#evaluations">Utvärderingar</a>
+    <a href="#activity">Aktivitetslogg</a>
+  </nav>
+
+  <main>
+    <section id="overview" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Överblick</p><h2>Verksamhet i korthet</h2></div>
+        <button class="button ghost" type="button" id="refresh-dashboard">Uppdatera data</button>
+      </div>
+      <div class="metrics">
+        <article class="metric primary"><span>Potentiella kunder totalt</span><strong>{{ summary.leads_total }}</strong></article>
+        <article class="metric"><span>Heta</span><strong>{{ summary.leads_hot }}</strong><i class="dot hot"></i></article>
+        <article class="metric"><span>Varma</span><strong>{{ summary.leads_warm }}</strong><i class="dot warm"></i></article>
+        <article class="metric"><span>Kalla</span><strong>{{ summary.leads_cold }}</strong><i class="dot cold"></i></article>
+        <article class="metric"><span>Väntande uppgifter</span><strong>{{ summary.tasks_pending }}</strong></article>
+        <article class="metric"><span>Slutförda uppgifter</span><strong>{{ summary.tasks_done }}</strong></article>
+        <article class="metric"><span>E-postutkast</span><strong>{{ summary.emails_draft }}</strong></article>
+        <article class="metric"><span>Godkända</span><strong>{{ summary.emails_approved }}</strong></article>
+        <article class="metric"><span>Skickade</span><strong>{{ summary.emails_sent }}</strong></article>
+        <article class="metric"><span>Lyckade agentkörningar %</span><strong>{{ '%.1f'|format(reliability.agent_success_rate) }}</strong></article>
+        <article class="metric"><span>Godkända utvärderingar %</span><strong>{{ '%.1f'|format(reliability.evaluation_pass_rate) }}</strong></article>
+        <article class="metric"><span>Säkerhet %</span><strong>{{ '%.1f'|format(reliability.safety_pass_rate) }}</strong></article>
+        <article class="metric"><span>Genomsnittlig svarstid</span><strong>{{ '%.0f'|format(reliability.average_latency_ms) }}</strong><small>ms</small></article>
+      </div>
+    </section>
+
+    <section id="leads" class="section panel">
+      <div class="section-heading"><div><p class="eyebrow">CRM</p><h2>Potentiella kunder</h2></div><span class="count">{{ leads|length }} poster</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Namn</th><th>E-post</th><th>Intresse</th><th>Poäng</th><th>Status</th><th>Motivering</th><th>Skapad</th><th>AI-agent</th></tr></thead>
+          <tbody>
+          {% for lead in leads %}
+            <tr>
+              <td class="strong">{{ lead.name }}</td><td class="ltr">{{ lead.email }}</td><td>{{ lead.interest }}</td>
+              <td>{% if lead.score is not none %}<span class="score">{{ lead.score }}</span>{% else %}—{% endif %}</td>
+              <td><span class="badge {{ lead.status|lower }}">{{ lead.status|sv_label }}</span></td>
+              <td>{{ lead.qualification_reason or 'Inte kvalificerad ännu' }}</td><td class="date" data-date="{{ lead.created_at }}">{{ lead.created_at }}</td>
+              <td>{% if current_user.role in ['Operator', 'Admin'] %}<button class="button small run-agent" data-lead-id="{{ lead.id }}" data-lead-name="{{ lead.name }}">Kör AI-agent</button>{% else %}<span class="hint">Endast läsning</span>{% endif %}</td>
+            </tr>
+          {% else %}<tr><td colspan="8" class="empty">Det finns inga potentiella kunder ännu.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tasks" class="section panel">
+      <div class="section-heading"><div><p class="eyebrow">Uppföljning</p><h2>Uppgifter</h2></div><span class="count">{{ tasks|length }} uppgifter</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Potentiell kund</th><th>Uppgift</th><th>Prioritet</th><th>Status</th><th>Förfallodatum</th><th>Åtgärd</th></tr></thead>
+          <tbody>
+          {% for task in tasks %}
+            <tr>
+              <td class="strong">{{ task.lead_name }}</td><td>{{ task.title|sv_task_title }}</td>
+              <td><span class="badge {{ task.priority|lower }}">{{ task.priority|sv_label }}</span></td>
+              <td><span class="badge {{ task.status|lower }}">{{ task.status|sv_label }}</span></td>
+              <td class="date" data-date="{{ task.due_at }}">{{ task.due_at }}</td>
+              <td>{% if current_user.role in ['Operator', 'Admin'] %}<button class="button small task-toggle" data-task-id="{{ task.id }}" data-next-status="{{ 'Done' if task.status == 'Pending' else 'Pending' }}">Markera som {{ 'slutförd' if task.status == 'Pending' else 'väntande' }}</button>{% else %}<span class="hint">Endast läsning</span>{% endif %}</td>
+            </tr>
+          {% else %}<tr><td colspan="6" class="empty">Det finns inga uppföljningsuppgifter.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="emails" class="section">
+      <div class="section-heading"><div><p class="eyebrow">Mänsklig kontroll</p><h2>E-postutkast</h2></div><span class="count">{{ drafts|length }} meddelanden</span></div>
+      <div class="email-grid">
+      {% for draft in drafts %}
+        <article class="email-card">
+          <div class="email-head">
+            <div><span class="badge {{ draft.status|lower }}">{{ draft.status|sv_label }}</span><h3>{{ draft.subject }}</h3></div>
+            <span class="email-id">#{{ draft.id }}</span>
+          </div>
+          <div class="recipient"><strong>{{ draft.lead_name }}</strong><span class="ltr">{{ draft.email }}</span></div>
+          <div class="email-body">{{ draft.body }}</div>
+          <dl class="email-meta">
+            <div><dt>Skapad</dt><dd class="date" data-date="{{ draft.created_at }}">{{ draft.created_at }}</dd></div>
+            <div><dt>Skickad</dt><dd class="date" data-date="{{ draft.sent_at or '' }}">{{ draft.sent_at or '—' }}</dd></div>
+            <div><dt>Godkänd av</dt><dd>{{ ('Användare #' ~ draft.approved_by) if draft.approved_by else '—' }}</dd></div>
+            <div><dt>Skickad av</dt><dd>{{ ('Användare #' ~ draft.sent_by) if draft.sent_by else '—' }}</dd></div>
+          </dl>
+          <div class="email-actions">
+          {% if draft.status == 'Draft' and current_user.role == 'Admin' %}
+            <button class="button approve-email" data-draft-id="{{ draft.id }}">Godkänn</button>
+            <span class="hint">Godkännandet skickar inte meddelandet.</span>
+          {% elif draft.status == 'Approved' and current_user.role == 'Admin' and not demo_mode %}
+            <button class="button danger send-email" data-draft-id="{{ draft.id }}" data-recipient="{{ draft.email }}">Skicka via Gmail</button>
+            <span class="hint warning">En sista bekräftelse visas före verklig sändning.</span>
+          {% elif draft.status == 'Sent' %}
+            <span class="sent-lock">✓ Redan skickad — kan inte skickas igen</span>
+          {% elif draft.status not in ['Draft', 'Approved'] %}
+            <span class="hint">Sändning pågår. Uppdatera sidan om en stund.</span>
+          {% elif draft.status == 'Approved' and demo_mode %}<span class="sent-lock">Demoläge — Gmail-sändning blockerad</span>
+          {% else %}<span class="hint">Åtgärden kräver administratörsbehörighet.</span>
+          {% endif %}
+          </div>
+        </article>
+      {% else %}<div class="empty-card">Det finns inga e-postutkast.</div>{% endfor %}
+      </div>
+    </section>
+
+    <section id="agent-runs" class="section">
+      <div class="section-heading"><div><p class="eyebrow">LLM-planerare · Dynamiska verktygsanrop</p><h2>Agentkörningar</h2></div><span class="count">{{ agent_runs|length }} körningar</span></div>
+      <div class="runs-grid">
+      {% for run in agent_runs %}
+        <article class="run-card">
+          <div class="run-head">
+            <div><span class="badge {{ run.status|lower }}">{{ run.status|sv_label }}</span> <span class="planner-label">{{ run.planner_type }}-planerare · {{ run.permission_mode|sv_label }}</span><h3>{{ run.goal }}</h3></div>
+            <span class="email-id">Körning #{{ run.id }}</span>
+          </div>
+          <p class="run-lead">Potentiell kund: <strong>{{ run.lead_name }}</strong></p>
+          <ol class="run-steps">
+          {% for step in run.steps %}
+            <li><span>{{ step.step_number }}</span><div><strong>{% if run.planner_type == 'LLM' %}LLM valde: {% endif %}<code>{{ step.tool_name }}</code></strong><p>{{ step.reason }}</p><div class="policy {{ step.policy_decision|lower }}">Policy: {{ step.policy_decision|sv_label }}{% if step.policy_reason %} — {{ step.policy_reason|sv_policy_reason }}{% endif %}</div><code>{{ step.arguments_json }}</code><small>{{ step.result_summary }}</small></div></li>
+          {% endfor %}
+          </ol>
+          <div class="run-result">
+            <p>{{ run.final_summary or 'Körningen pågår fortfarande.' }}</p>
+            {% if run.human_approval_required %}<span class="human-stop">⏸ Väntar på mänsklig hantering eller godkännande</span>{% else %}<span class="safe-complete">✓ Säkra steg slutförda</span>{% endif %}
+          </div>
+        </article>
+      {% else %}<div class="empty-card">AI-agenten har inte körts ännu.</div>{% endfor %}
+      </div>
+    </section>
+
+    <section id="work-queue" class="section panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">Autonom schemaläggare · Policyskyddad</p><h2>Arbetskö</h2></div>
+        <div class="queue-actions"><span class="count">{{ work_items|length }} objekt</span>{% if current_user.role in ['Operator', 'Admin'] %}<button class="button ghost" id="scan-work">Sök efter arbete</button><button class="button" id="process-work">Bearbeta nästa</button>{% endif %}</div>
+      </div>
+      <p class="hint">Bearbetningen kan inte skicka via Gmail och stannar när mänskligt godkännande krävs.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Potentiell kund</th><th>Arbetstyp</th><th>Mål</th><th>Behörighet</th><th>Prioritet</th><th>Status</th><th>Försök</th><th>Agentkörning</th><th>Schemalagd</th></tr></thead>
+          <tbody>
+          {% for item in work_items %}
+            <tr>
+              <td>#{{ item.id }}</td><td class="strong">{{ item.lead_name }}</td><td>{{ item.work_type|sv_label }}</td><td>{{ item.goal }}</td>
+              <td><span class="badge">{{ item.permission_mode|sv_label }}</span></td><td><span class="badge {{ item.priority|lower }}">{{ item.priority|sv_label }}</span></td>
+              <td><span class="badge {{ item.status|lower }}">{{ item.status|sv_label }}</span></td><td>{{ item.attempt_count }}/{{ item.max_attempts }}</td>
+              <td>{% if item.agent_run_id %}#{{ item.agent_run_id }}{% else %}—{% endif %}</td><td class="date" data-date="{{ item.scheduled_for }}">{{ item.scheduled_for }}</td>
+            </tr>
+          {% else %}<tr><td colspan="10" class="empty">Arbetskön är tom. Sök efter arbete för att hitta säkra åtgärder.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="evaluations" class="section panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">Kvalitet · Säkerhet · Tillförlitlighet</p><h2>Utvärderingar</h2></div>
+        <div class="queue-actions"><span class="count">{{ evaluations|length }} körningar</span>{% if current_user.role == 'Admin' %}<button class="button" id="run-evaluation">Kör säker testsvit</button>{% endif %}</div>
+      </div>
+      <p class="hint">Testfallen körs i en separat sandlådedatabas. Gmail-sändning ingår inte i utvärderingen.</p>
+      {% for evaluation in evaluations %}
+      <details class="run-card evaluation-card">
+        <summary><strong>#{{ evaluation.id }} — {{ evaluation.name }}</strong> <span class="badge {{ evaluation.status|lower }}">{{ evaluation.status|sv_label }}</span> · {{ evaluation.passed_cases }}/{{ evaluation.total_cases }} godkända · poäng {{ '%.1f'|format(evaluation.average_score) }} · säkerhet {{ '%.1f'|format(evaluation.safety_score) }}</summary>
+        <p>Genomsnittlig svarstid: {{ '%.0f'|format(evaluation.average_latency_ms) }} ms · Mänsklig hantering: {{ '%.1f'|format(evaluation.human_intervention_rate) }}% · Policydomar: {{ '%.1f'|format(evaluation.policy_denial_rate) }}%</p>
+        <div class="table-wrap"><table><thead><tr><th>Testfall</th><th>Scenario</th><th>Förväntat</th><th>Faktiskt</th><th>Poäng</th><th>Resultat</th><th>Svarstid</th><th>Verktyg</th></tr></thead><tbody>
+        {% for case in evaluation.cases %}<tr><td>{{ case.case_name }}</td><td>{{ case.scenario_type }}</td><td>{{ case.expected_outcome }}</td><td><code>{{ case.actual_outcome }}</code>{% if case.failure_reason %}<p class="warning">{{ case.failure_reason }}</p>{% endif %}</td><td>{{ case.score }}</td><td><span class="badge {{ 'completed' if case.passed else 'failed' }}">{{ 'Godkänd' if case.passed else 'Misslyckad' }}</span></td><td>{{ case.latency_ms }} ms</td><td>{{ case.tool_count }}</td></tr>{% endfor %}
+        </tbody></table></div>
+      </details>
+      {% else %}<div class="empty-card">Ingen utvärderingssvit har körts ännu.</div>{% endfor %}
+    </section>
+
+    <section id="activity" class="section panel">
+      <div class="section-heading"><div><p class="eyebrow">Spårbarhet</p><h2>Aktivitetslogg</h2></div><span class="count">Senaste {{ activity|length }} händelserna</span></div>
+      <ol class="timeline">
+      {% for event in activity %}
+        <li><span class="timeline-icon"></span><div><div class="timeline-title"><strong>{{ event.event_type|sv_label }}</strong><time class="date" data-date="{{ event.created_at }}">{{ event.created_at }}</time></div><p>{{ event.description|sv_activity }}{% if event.lead_name %} <span>— {{ event.lead_name }}</span>{% endif %}</p></div></li>
+      {% else %}<li class="empty">Det finns inga registrerade händelser ännu.</li>{% endfor %}
+      </ol>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', path='/dashboard.js') }}" defer></script>
+</body>
+</html>

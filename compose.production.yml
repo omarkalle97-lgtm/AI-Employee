@@ -1,0 +1,55 @@
+services:
+  web:
+    build: .
+    image: ai-employee:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      APP_ENV: production
+      SERVICE_ROLE: web
+      DATA_DIR: /data
+      GMAIL_CREDENTIALS_FILE: /run/secrets/credentials.json
+      GMAIL_TOKEN_FILE: /run/secrets/token.json
+    command: ["python", "-m", "scripts.run_web"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ai_data:/data
+      - ./secrets:/run/secrets
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    image: ai-employee:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file: .env.worker
+    environment:
+      APP_ENV: production
+      SERVICE_ROLE: worker
+      DATA_DIR: /data
+    command: ["python", "-m", "scripts.run_worker"]
+    volumes:
+      - ai_data:/data
+    depends_on:
+      web:
+        condition: service_healthy
+
+  scheduler:
+    image: ai-employee:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      SERVICE_ROLE: scheduler
+      AUTO_WORKER_ENABLED: "true"
+      DATA_DIR: /data
+    command: ["python", "-m", "scripts.run_scheduler"]
+    volumes:
+      - ai_data:/data
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  ai_data:

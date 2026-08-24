@@ -1,0 +1,101 @@
+Nordic Digital Solutions AB – företagsbeskrivning
+Nordic Digital Solutions AB är ett fiktivt svenskt B2B-företag som hjälper små och medelstora verksamheter att utvecklas med praktiska digitala lösningar. Vi kombinerar företagswebbplatser, e-handel och teknisk support med AI-baserad verksamhetsautomation. Målet är att skapa säkra, begripliga och mätbara lösningar som minskar manuellt arbete, förbättrar kundupplevelsen och stödjer företagets befintliga processer.
+
+Tjänst: Företagswebbplatser
+Vi planerar, designar och utvecklar professionella, responsiva företagswebbplatser. Arbetet kan omfatta informationsarkitektur, innehållsstruktur, kontaktformulär, grundläggande sökmotoroptimering, tillgänglighetsanpassning och integration med befintliga system. Lösningen anpassas till kundens varumärke, målgrupp och affärsmål.
+
+Tjänst: E-handel
+Vi bygger och vidareutvecklar e-handelslösningar för företag som vill sälja produkter eller tjänster digitalt. Projekten kan omfatta produktkatalog, betalningsflöden, orderhantering, fraktalternativ, analys och integrationer med affärssystem. Omfattning och plattform väljs efter kundens behov.
+
+Tjänst: Webbunderhåll och teknisk support
+Vi erbjuder löpande underhåll, säkerhetsuppdateringar, felsökning, mindre innehållsändringar, prestandakontroller och teknisk rådgivning. Support kan köpas som månadsavtal eller avtalas för ett särskilt projekt.
+
+Tjänst: AI-automation
+Vi identifierar repetitiva arbetsmoment och bygger avgränsade AI-flöden som kan sammanställa information, förbereda underlag, klassificera ärenden eller föreslå nästa steg. Enkel AI-automation passar processer med tydliga regler och mätbara resultat. Lösningen utformas med lämpliga behörigheter och mänsklig kontroll.
+
+Tjänst: AI-agenter för interna arbetsflöden
+Vi utvecklar AI-agenter som kan tolka ett mål, läsa tillåten verksamhetsinformation och välja godkända verktyg för interna arbetsflöden. En agent kan exempelvis läsa en potentiell kund, bedöma nästa steg och förbereda en uppgift eller ett utkast. Känsliga åtgärder begränsas av policyer och kan kräva mänskligt godkännande.
+
+Tjänst: Lead automation och AI-baserad kunduppföljning
+Vi automatiserar delar av arbetet med potentiella kunder, exempelvis registrering, kvalificering, poängsättning, skapande av interna uppföljningsuppgifter och förberedelse av personliga e-postutkast. Systemet ska inte kontakta kunden automatiskt när mänskligt godkännande krävs. Syftet är snabbare och mer konsekvent uppföljning utan att ge AI obegränsad handlingsfrihet.
+
+Tjänst: RAG och kunskapsassistenter
+Vi bygger kunskapsassistenter med RAG, Retrieval-Augmented Generation. RAG innebär att assistenten först hämtar relevanta avsnitt ur en godkänd kunskapsbas och därefter använder dem som underlag för svaret. Det minskar risken för påhittade uppgifter och gör det möjligt att svara utifrån exempelvis interna riktlinjer, tjänstebeskrivningar, produktinformation eller vanliga frågor. Om informationen saknas ska assistenten säga det tydligt.
+
+Tjänst: Integrationer
+Vi kan integrera AI med befintliga CRM-system, e-postflöden, webbformulär och andra verksamhetssystem när systemen erbjuder lämpliga API:er eller integrationsmöjligheter. En integration kan överföra godkänd information, skapa interna uppgifter eller förbereda underlag. Tekniska förutsättningar, dataskydd och behörigheter granskas innan genomförande.
+
+Priser
+Företagswebbplats kostar från 15 000 SEK. E-handel kostar från 25 000 SEK. Teknisk support kostar från 2 000 SEK per månad. Enkel AI-automation kostar från 20 000 SEK. Ett AI-agentprojekt kostar från 35 000 SEK. Anpassade integrationsprojekt lämnas på offert efter behov. Alla priser är fiktiva demonstrationspriser exklusive moms. Slutligt pris beror på omfattning, krav, integrationer, datamängd, säkerhetsbehov och önskad supportnivå; kunden får alltid ett lösningsförslag och en offert före projektstart.
+
+Målgrupper
+Vi vänder oss främst till svenska små och medelstora företag, B2B-företag, e-handelsföretag, säljteam, kundserviceteam och verksamheter med repetitiva administrativa arbetsflöden. Vi passar särskilt företag som vill börja med en tydligt avgränsad digital lösning och sedan utveckla den stegvis.
+
+Exempel på AI-automation
+Vanliga användningsfall är automatisk kvalificering av potentiella kunder, skapande av uppföljningsuppgifter, förberedelse av personliga e-postutkast, sökning i intern företagskunskap med RAG, stöd till kundservice, interna kunskapsassistenter samt arbetsflöden mellan CRM, e-post och interna system. Varje användningsfall avgränsas efter vilken information och vilka åtgärder systemet faktiskt behöver.
+
+AI-säkerhet och mänsklig kontroll
+En AI-lösning behöver inte och bör normalt inte ha obegränsad behörighet. Behörighetsnivåer kan begränsa agenten till läsning eller till vissa interna skrivåtgärder. Känsliga eller externa åtgärder, exempelvis att skicka ett e-postmeddelande, kan kräva ett uttryckligt mänskligt godkännande. Viktiga beslut, verktygsanrop, policybeslut och resultat bör loggas så att arbetsflödet kan granskas i efterhand. Om underlaget är otillräckligt ska agenten stanna och begära mänsklig hjälp i stället för att hitta på information.
+
+Så genomförs ett projekt
+Projektet börjar med ett inledande samtal där mål och nuläge diskuteras. Därefter genomför vi en kravanalys och tar fram ett lösningsförslag med omfattning, uppskattad tid och pris. När förslaget har godkänts bygger vi en avgränsad prototyp. Lösningen testas tekniskt och verksamhetsmässigt, och kunden granskar resultatet. Efter kundens godkännande driftsätts lösningen i överenskommen miljö. Projektet följs vid behov av support, uppföljning och löpande optimering.
+
+Uppskattade leveranstider
+En enklare företagswebbplats tar vanligtvis cirka 3–6 veckor. En e-handelslösning tar cirka 6–10 veckor. En enkel AI-automation tar cirka 3–6 veckor. Ett AI-agent- eller integrationsprojekt tar ofta cirka 6–12 veckor. Tiderna är endast fiktiva uppskattningar för demonstration; faktisk leveranstid beror på omfattning, integrationer, tillgång till innehåll och data, återkoppling samt test- och säkerhetskrav.
+
+Betalningsvillkor
+För mindre projekt är ett normalt fiktivt demonstrationsupplägg 50 procent vid projektstart och 50 procent efter godkänd leverans. Större projekt kan delas upp i milstolpar enligt offert. Löpande support faktureras månadsvis. Betalningsvillkor är normalt 30 dagar från fakturadatum. De slutliga villkoren anges alltid i kundens avtal och offert.
+
+Support och underhåll
+Efter leverans kan kunden välja löpande support för tekniska frågor, säkerhetsuppdateringar, övervakning, mindre förbättringar och rådgivning. Omfattning, svarstid och tillgänglighet bestäms i supportavtalet. Kritiska förändringar och större vidareutveckling offereras separat. Ingen specifik garanterad inställelsetid gäller om den inte uttryckligen finns i kundens avtal.
+
+Öppettider
+Ordinarie öppettider är måndag till fredag klockan 09.00–17.00 svensk tid. Företaget är stängt på lördagar och söndagar.
+
+Avbokningspolicy
+Ett bokat möte kan avbokas utan avgift senast 24 timmar före mötestiden. Vid avbokning mindre än 24 timmar före mötet debiteras 50 procent av den avtalade mötesavgiften. Om mötet är kostnadsfritt tas ingen avbokningsavgift ut.
+
+Kontaktuppgifter
+E-post: kontakt@nordic-digital.example. Telefon: +46 8 555 02 40. Webbplats: https://nordic-digital.example. Företagsadress för demonstration: Innovationsgatan 12, 111 00 Stockholm. Alla kontakt- och adressuppgifter är fiktiva och används endast i denna portföljdemonstration.
+
+Vanliga frågor: Vad kostar en företagswebbplats?
+En företagswebbplats kostar från 15 000 SEK exklusive moms. Slutpriset beror på sidstruktur, design, innehåll, funktioner och integrationer. Kunden får en offert före projektstart.
+
+Vanliga frågor: Vad kostar AI-automation?
+En enkel AI-automation kostar från 20 000 SEK och ett AI-agentprojekt från 35 000 SEK exklusive moms. Det slutliga priset beror bland annat på arbetsflödets omfattning, datakällor, integrationer och säkerhetskrav.
+
+Vanliga frågor: Kan ni automatisera uppföljningen av potentiella kunder?
+Ja. Vi kan bygga ett flöde som kvalificerar potentiella kunder, skapar interna uppgifter och förbereder personliga e-postutkast. Extern kommunikation kan spärras tills en människa uttryckligen har godkänt den.
+
+Vanliga frågor: Hur skyddas verksamheten när AI används?
+Vi arbetar med minsta nödvändiga behörighet, tydliga policyregler, mänskligt godkännande för känsliga åtgärder och loggning av viktiga händelser. Exakta säkerhetskrav fastställs i kravanalysen.
+
+Vanliga frågor: Hur införs en AI-lösning?
+Vi börjar med ett avgränsat behov, analyserar processen och bygger en prototyp. Därefter testas lösningen tillsammans med kunden före godkännande och driftsättning. Införandet kan ske stegvis för att minska risk och förenkla uppföljning.
+
+Vanliga frågor: Vad är RAG?
+RAG betyder Retrieval-Augmented Generation. Assistenten söker först fram relevanta avsnitt ur en godkänd kunskapsbas och använder dem som underlag för svaret. Om kunskapsbasen saknar uppgiften ska assistenten vara tydlig med det.
+
+Vanliga frågor: Kan ni integrera med vårt befintliga CRM?
+Ja, om CRM-systemet har ett lämpligt API eller annan säker integrationsmöjlighet. Vi granskar datamodell, behörigheter, dataskydd och önskat arbetsflöde innan vi föreslår integrationen.
+
+Vanliga frågor: Vilken support erbjuder ni?
+Vi erbjuder supportavtal för tekniska frågor, säkerhetsuppdateringar, övervakning, mindre förbättringar och rådgivning. Teknisk support kostar från 2 000 SEK per månad, och exakt omfattning anges i avtalet.
+
+Vanliga frågor: Hur lång tid tar ett projekt?
+En webbplats tar uppskattningsvis 3–6 veckor, e-handel 6–10 veckor, enkel AI-automation 3–6 veckor och ett AI-agent- eller integrationsprojekt ofta 6–12 veckor. Tiderna är uppskattningar och påverkas av projektets omfattning och kundens återkoppling.
+
+Vanliga frågor: Kan en AI-agent skicka e-post utan godkännande?
+Lösningen kan utformas så att detta är tekniskt förbjudet. Agenten kan förbereda ett utkast men måste stanna innan sändning tills en behörig människa har godkänt meddelandet. Vilka åtgärder som kräver godkännande bestäms av projektets policy.
+
+Vanliga frågor: Kan befintliga system behållas?
+Ja. Målet är ofta att komplettera befintliga CRM-, e-post- och verksamhetssystem i stället för att ersätta dem. Möjligheten beror på systemens API:er, behörigheter och tekniska förutsättningar.
+
+Kundscenario: Byggföretag
+Det fiktiva byggföretaget Nordic Bygg AB behöver en ny företagswebbplats och snabbare kunduppföljning. Nordic Digital Solutions AB kan bygga webbplatsen, samla inkommande förfrågningar, kvalificera dem enligt överenskomna kriterier, skapa uppföljningsuppgifter och förbereda svenska e-postutkast. En människa godkänner kommunikationen innan något skickas.
+
+Kundscenario: E-handelsföretag
+Det fiktiva e-handelsföretaget Svea Handel AB vill effektivisera kundservice och administration. Vi kan skapa en RAG-baserad kunskapsassistent för produkt- och policyfrågor, hjälpa kundserviceteamet att hitta relevant information och integrera godkända arbetsflöden med CRM och e-post. Lösningen införs stegvis och följs upp mot tydliga mål.
+
+Kundscenario: B2B-konsultföretag
+Det fiktiva konsultföretaget Mälaren Konsult AB vill minska tiden för repetitiv administration. Vi kan analysera arbetsflödet, skapa en intern kunskapsassistent, förbereda mötesunderlag och automatisera avgränsade uppgifter mellan CRM och interna system. Om information saknas eller ett beslut kräver affärsbedömning lämnas ärendet till en människa.

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="sv" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logga in · AI Employee</title><link rel="stylesheet" href="{{ url_for('static', path='/dashboard.css') }}"></head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card">
+      <p class="eyebrow">Skyddat område</p><h1>AI Employee</h1><p class="subtitle">Logga in för att hantera kunder och arbetsflöden.</p>
+      <form id="login-form">
+        <label>E-postadress<input name="email" type="email" autocomplete="username" maxlength="254" placeholder="namn@foretag.se" required></label>
+        <label>Lösenord<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+        <button class="button" type="submit">Logga in</button><p id="login-error" class="warning" role="alert"></p>
+      </form>
+    </section>
+  </main>
+  <script src="{{ url_for('static', path='/login.js') }}" defer></script>
+</body></html>
